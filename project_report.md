@@ -56,6 +56,20 @@ The agent supports algorithm swapping at runtime — the user can switch between
 A memoization cache stores previously computed distances for identical board configurations, avoiding redundant pathfinding computations within the Minimax tree. The cache is keyed by `(frozenset(obstacles), start, goal)` and is cleared when obstacles change or a new game starts.
 
 ## 5. Algorithm Comparison
+
+This project compares two classes of algorithms: Decision-Making Algorithms (for move selection) and Pathfinding Algorithms (for distance evaluation).
+
+### 5.1 Decision-Making Algorithms
+
+| Algorithm | Optimality | Time Complexity | Space Complexity | Nodes Evaluated |
+|---|---|---|---|---|
+| Standard Minimax | Optimal | O(b^d) | O(bd) | 100% of nodes at depth d |
+| Minimax with Alpha-Beta Pruning | Optimal | Best: O(b^(d/2)), Worst: O(b^d) | O(bd) | Fraction of nodes, depends on move ordering |
+
+**Key findings:** Alpha-Beta pruning is a pure optimization. It is mathematically guaranteed to return the exact same optimal move that standard Minimax would return at the same depth. By pruning branches that cannot possibly affect the final decision, it significantly reduces the number of evaluated nodes. This optimization is what enables the Hunter agent to search ahead effectively while strictly adhering to the sub-second decision time requirement.
+
+### 5.2 Pathfinding Algorithms
+
 The dual metrics panel in the GUI enables real-time comparison of pathfinding algorithms. The following table summarizes the theoretical and practical differences observed during gameplay on the 10x10 grid:
 
 | Algorithm | Optimal? | Nodes Expanded (typ.) | Time (typ.) | Best For |
