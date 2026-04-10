@@ -78,26 +78,11 @@ if [ -f ".env" ]; then
         echo -e "  ${GREEN}✓${NC} Groq API key detected"
     fi
 else
-    echo -e "  ${YELLOW}⚠${NC}  No .env file found — copying from .env.example"
-    if [ -f ".env.example" ]; then
-        cp .env.example .env
-        echo -e "      Edit ${CYAN}.env${NC} and add your Groq API key for AI explanations"
-    fi
+    echo -e "  ${YELLOW}⚠${NC}  No .env file found"
+    echo -e "      Create a ${CYAN}.env${NC} file and add your Groq API key for AI explanations"
 fi
 
-# --------------------------------------------------------------------------
-# Run tests (quick validation)
-# --------------------------------------------------------------------------
-echo ""
-echo -e "${CYAN}Running quick validation tests...${NC}"
-if $PYTHON test_modules.py 2>&1; then
-    echo ""
-    echo -e "${GREEN}${BOLD}All modules validated successfully!${NC}"
-else
-    echo ""
-    echo -e "${RED}${BOLD}Tests failed! Please check the error messages above.${NC}"
-    exit 1
-fi
+
 
 # --------------------------------------------------------------------------
 # Launch the game
